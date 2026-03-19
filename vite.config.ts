@@ -8,4 +8,13 @@ export default defineConfig({
     vue(),
     tailwindcss(),
   ],
+  server: {
+    proxy: {
+      '/api/crypto': {
+        target: 'https://api.coincap.io/v2',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/crypto/, ''),
+      },
+    },
+  },
 })
